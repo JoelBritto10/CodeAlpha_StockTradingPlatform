@@ -1,0 +1,16 @@
+{
+  "user_id": "joel",
+  "timestamp": "2026-03-31T21:32:25.954149",
+  "transaction_count": 1,
+  "transactions": [
+    {
+      "transaction_id": "TXN_000001",
+      "stock_symbol": "AAPL",
+      "type": "BUY",
+      "quantity": 1,
+      "price_per_share": 150.0,
+      "total_value": 150.0,
+      "timestamp": "2026-03-31T21:17:36.422735"
+    }
+  ]
+}

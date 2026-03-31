@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-03-31T21:32:25.956148",
+  "stocks": {
+    "AAPL": {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "current_price": 153.70359486556345,
+      "previous_close": 154.0834303929562,
+      "change_percent": -0.2465128965678237,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "current_price": 143.8437188184989,
+      "previous_close": 140.99314818602227,
+      "change_percent": 2.021779546844129,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "current_price": 386.1324273700014,
+      "previous_close": 393.5358003818019,
+      "change_percent": -1.8812451127998726,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc.",
+      "current_price": 181.76507877152474,
+      "previous_close": 179.51019927158998,
+      "change_percent": 1.2561289046998598,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "name": "Tesla Inc. TECH",
+      "current_price": 246.62659659804748,
+      "previous_close": 245.48206767677698,
+      "change_percent": 0.4662372824631299,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp TECH",
+      "current_price": 829.4936374961662,
+      "previous_close": 848.7882639044844,
+      "change_percent": -2.273196653257386,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "META": {
+      "symbol": "META",
+      "name": "Meta Platforms TECH",
+      "current_price": 455.9362031617707,
+      "previous_close": 459.15242156507696,
+      "change_percent": -0.7004685704026935,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "JPM": {
+      "symbol": "JPM",
+      "name": "JPMorgan Chase",
+      "current_price": 190.19811023096332,
+      "previous_close": 186.41841402000063,
+      "change_percent": 2.027533723442781,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "JNJ": {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "current_price": 162.3007264610815,
+      "previous_close": 161.66124876649022,
+      "change_percent": 0.39556646968313636,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    },
+    "PG": {
+      "symbol": "PG",
+      "name": "Procter & Gamble UTILITY",
+      "current_price": 172.35223976118456,
+      "previous_close": 171.61645329112596,
+      "change_percent": 0.42873888601486765,
+      "last_updated": "2026-03-31T21:17:40.698553"
+    }
+  }
+}

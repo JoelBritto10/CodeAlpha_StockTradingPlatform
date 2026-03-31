@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Stock Trading Platform{% endblock %}
+
+{% block content %}
+<h1 style="color: #667eea; margin-bottom: 20px;">📊 Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-label">Portfolio Value</div>
+        <div class="stat-value" id="portfolio-value">${{ "%.2f"|format(portfolio_value) }}</div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Total Gain/Loss</div>
+        <div class="stat-value" style="{% if gain_loss >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %}">
+            ${{ "%.2f"|format(gain_loss) }}
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Return Percentage</div>
+        <div class="stat-value" style="{% if gain_loss_pct >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %}">
+            {% if gain_loss_pct >= 0 %}+{% endif %}{{ "%.2f"|format(gain_loss_pct) }}%
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Available Cash</div>
+        <div class="stat-value">${{ "%.2f"|format(user.portfolio.cash) }}</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-title">Quick Trade</div>
+        
+        <div class="form-group">
+            <label>Symbol</label>
+            <input type="text" id="trade-symbol" placeholder="e.g., AAPL" style="text-transform: uppercase;">
+        </div>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="trade-quantity" min="1" value="1">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button class="btn btn-success" onclick="buyStock()">Buy</button>
+            <button class="btn btn-danger" onclick="sellStock()">Sell</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Market Simulation</div>
+        
+        <div class="form-group">
+            <label>Cycles</label>
+            <input type="number" id="sim-cycles" min="1" max="100" value="5">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+            <button class="btn btn-primary" onclick="simulateMarket()">Simulate</button>
+            <button class="btn btn-warning" onclick="marketShock()">Shock -5%</button>
+        </div>
+
+        <p style="font-size: 12px; color: #999;">Market Cycle: <strong id="market-cycle">{{ market_simulator.market_cycle if market_simulator else 0 }}</strong></p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-title">Top Holdings</div>
+    
+    {% set holdings = user.portfolio.get_holdings_summary(stocks) %}
+    
+    {% if holdings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for holding in holdings[:5] %}
+                <tr>
+                    <td><strong>{{ holding.symbol }}</strong></td>
+                    <td>{{ holding.quantity }}</td>
+                    <td>${{ "%.2f"|format(holding.current_price) }}</td>
+                    <td>${{ "%.2f"|format(holding.total_value) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="no-data">No holdings yet. Start trading!</div>
+    {% endif %}
+
+    <div style="text-align: right; margin-top: 15px;">
+        <a href="{{ url_for('portfolio') }}" class="btn btn-primary">View Full Portfolio</a>
+    </div>
+</div>
+
+<script>
+function buyStock() {
+    const symbol = document.getElementById('trade-symbol').value.toUpperCase();
+    const quantity = parseInt(document.getElementById('trade-quantity').value) || 1;
+
+    if (!symbol) {
+        showAlert('Please enter a symbol', 'error');
+        return;
+    }
+
+    fetch('/api/buy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symbol, quantity })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showAlert(`Bought ${quantity} shares of ${symbol}`, 'success');
+            document.getElementById('trade-symbol').value = '';
+            location.reload();
+        } else {
+            showAlert(data.error || 'Trade failed', 'error');
+        }
+    })
+    .catch(e => showAlert('Error: ' + e, 'error'));
+}
+
+function sellStock() {
+    const symbol = document.getElementById('trade-symbol').value.toUpperCase();
+    const quantity = parseInt(document.getElementById('trade-quantity').value) || 1;
+
+    if (!symbol) {
+        showAlert('Please enter a symbol', 'error');
+        return;
+    }
+
+    fetch('/api/sell', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symbol, quantity })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showAlert(`Sold ${quantity} shares of ${symbol}`, 'success');
+            document.getElementById('trade-symbol').value = '';
+            location.reload();
+        } else {
+            showAlert(data.error || 'Trade failed', 'error');
+        }
+    })
+    .catch(e => showAlert('Error: ' + e, 'error'));
+}
+
+function simulateMarket() {
+    const cycles = parseInt(document.getElementById('sim-cycles').value) || 1;
+
+    fetch('/api/simulate-market', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cycles })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showAlert(data.message, 'success');
+            location.reload();
+        } else {
+            showAlert(data.error || 'Simulation failed', 'error');
+        }
+    })
+    .catch(e => showAlert('Error: ' + e, 'error'));
+}
+
+function marketShock() {
+    const shock = confirm('Trigger market shock of -5%?\n\nThis will instantly drop all stock prices by 5%.');
+    if (!shock) return;
+
+    fetch('/api/market-shock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shock_percent: -5 })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showAlert('⚠️ ' + data.message, 'error');
+            location.reload();
+        } else {
+            showAlert(data.error, 'error');
+        }
+    })
+    .catch(e => showAlert('Error: ' + e, 'error'));
+}
+</script>
+{% endblock %}

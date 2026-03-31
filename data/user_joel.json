@@ -1,0 +1,31 @@
+{
+  "user_id": "joel",
+  "name": "joelbritto",
+  "email": "ruchp21@gmail.com",
+  "account_info": {
+    "user_id": "joel",
+    "name": "joelbritto",
+    "email": "ruchp21@gmail.com",
+    "created_at": "2026-03-31T21:17:24.897538",
+    "last_login": "2026-03-31T21:17:24.897538"
+  },
+  "portfolio": {
+    "cash": 99849.85,
+    "initial_cash": 100000,
+    "holdings": {
+      "AAPL": 1
+    },
+    "transaction_count": 1,
+    "transactions": [
+      {
+        "transaction_id": "TXN_000001",
+        "stock_symbol": "AAPL",
+        "type": "BUY",
+        "quantity": 1,
+        "price_per_share": 150.0,
+        "total_value": 150.0,
+        "timestamp": "2026-03-31T21:17:36.422735"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Stock Trading Platform{% endblock %}
+
+{% block content %}
+<h1 style="color: #667eea; margin-bottom: 20px;">📋 Transaction History</h1>
+
+{% if transactions %}
+    <div class="card">
+        <div class="card-title">All Transactions ({{ transactions|length }})</div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Symbol</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total Value</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for txn in transactions %}
+                <tr>
+                    <td><code style="font-size: 11px; background: #f5f5f5; padding: 2px 4px; border-radius: 3px;">{{ txn.id }}</code></td>
+                    <td>
+                        {% if txn.type == 'BUY' %}
+                            <span style="background: #c6f6d5; color: #22543d; padding: 4px 8px; border-radius: 3px; font-weight: 600;">{{ txn.type }}</span>
+                        {% else %}
+                            <span style="background: #fed7d7; color: #c53030; padding: 4px 8px; border-radius: 3px; font-weight: 600;">{{ txn.type }}</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ txn.symbol }}</strong></td>
+                    <td>{{ txn.quantity }}</td>
+                    <td>${{ "%.2f"|format(txn.price) }}</td>
+                    <td>${{ "%.2f"|format(txn.total) }}</td>
+                    <td><small>{{ txn.timestamp }}</small></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="no-data">
+            <p>No transactions yet.</p>
+            <p><a href="{{ url_for('market') }}" style="color: #667eea; text-decoration: none;">Start trading →</a></p>
+        </div>
+    </div>
+{% endif %}
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-title">Transaction Statistics</div>
+    
+    <div class="grid-2">
+        <div>
+            <p style="margin-bottom: 15px;">
+                <strong>Total Transactions:</strong> <span style="color: #667eea; font-size: 18px;">{{ transactions|length }}</span>
+            </p>
+            <p style="margin-bottom: 15px;">
+                <strong>Buy Orders:</strong> 
+                <span style="color: #48bb78; font-size: 18px;">
+                    {{ transactions|selectattr('type', 'equalto', 'BUY')|list|length }}
+                </span>
+            </p>
+            <p>
+                <strong>Sell Orders:</strong>
+                <span style="color: #f56565; font-size: 18px;">
+                    {{ transactions|selectattr('type', 'equalto', 'SELL')|list|length }}
+                </span>
+            </p>
+        </div>
+
+        <div>
+            <p style="margin-bottom: 15px; color: #999;">
+                <strong>📊 First Trade:</strong> 
+                <br><small>{{ transactions[-1].timestamp if transactions else 'N/A' }}</small>
+            </p>
+            <p style="color: #999;">
+                <strong>📊 Latest Trade:</strong>
+                <br><small>{{ transactions[0].timestamp if transactions else 'N/A' }}</small>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

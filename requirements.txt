@@ -1,0 +1,71 @@
+# Stock Trading Platform - Requirements
+
+No external dependencies required!
+
+This project uses only Python standard library modules:
+- datetime: For timestamps and date operations
+- enum: For TransactionType enumeration
+- dataclasses: For data structures (Python 3.7+)
+- json: For file persistence
+- os: For directory management
+- random: For market simulation
+- typing: For type hints
+
+## Python Version
+
+Minimum: Python 3.7
+Recommended: Python 3.8+
+
+## Installation
+
+1. Ensure Python 3.7+ is installed:
+   ```bash
+   python --version
+   ```
+
+2. Navigate to project directory:
+   ```bash
+   cd "stock trading platform"
+   ```
+
+3. Run the application:
+   ```bash
+   # Automated demo
+   python stock_trading_platform.py
+   
+   # Interactive CLI
+   python interactive_cli.py
+   
+   # Examples
+   python examples.py
+   ```
+
+## No Dependencies!
+
+This project intentionally has **zero external dependencies** to:
+- Keep it simple and self-contained
+- Avoid version conflicts
+- Run anywhere Python is installed
+- Serve as an educational example
+
+All functionality comes from Python's built-in modules.
+
+## Supported Platforms
+
+- Windows (tested on Windows 10/11)
+- macOS
+- Linux
+- Any platform with Python 3.7+
+
+## File Structure Requirements
+
+The project needs write access to create:
+```
+data/
+├── user_*.json
+├── transactions_*.json
+├── performance_*.json
+└── market_state.json
+```
+
+The `data/` directory is auto-created if it doesn't exist.

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Performance - Stock Trading Platform{% endblock %}
+
+{% block content %}
+<h1 style="color: #667eea; margin-bottom: 20px;">📈 Performance Overview</h1>
+
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-label">Current Value</div>
+        <div class="stat-value">${{ "%.2f"|format(portfolio_value) }}</div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Total Return</div>
+        <div class="stat-value" style="{% if gain_loss >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %}">
+            {% if gain_loss >= 0 %}+{% endif %}${{ "%.2f"|format(gain_loss) }}
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Return %</div>
+        <div class="stat-value" style="{% if gain_loss_pct >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %}">
+            {% if gain_loss_pct >= 0 %}+{% endif %}{{ "%.2f"|format(gain_loss_pct) }}%
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-label">Performance History</div>
+        <div class="stat-value">{{ history_count }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">Performance Summary</div>
+    
+    <div style="line-height: 2.5; font-size: 15px;">
+        <p>
+            <strong>Current Portfolio Value:</strong>
+            <span style="color: #667eea; font-weight: 600;">${{ "%.2f"|format(portfolio_value) }}</span>
+        </p>
+        <p>
+            <strong>Total Gain/Loss:</strong>
+            <span style="{% if gain_loss >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %} font-weight: 600;">
+                {% if gain_loss >= 0 %}+{% endif %}${{ "%.2f"|format(gain_loss) }}
+            </span>
+        </p>
+        <p>
+            <strong>Return Percentage:</strong>
+            <span style="{% if gain_loss_pct >= 0 %}color: #48bb78;{% else %}color: #f56565;{% endif %} font-weight: 600;">
+                {% if gain_loss_pct >= 0 %}+{% endif %}{{ "%.2f"|format(gain_loss_pct) }}%
+            </span>
+        </p>
+        <p>
+            <strong>Performance Snapshots:</strong>
+            <span style="color: #667eea; font-weight: 600;">{{ history_count }}</span>
+        </p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-title">Performance Chart</div>
+    
+    <div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 5px;">
+        <p style="color: #999; margin-bottom: 15px;">Portfolio performance tracking</p>
+        <div style="font-size: 24px; font-weight: 700; color: #667eea;">
+            {% if gain_loss_pct >= 0 %}+{% endif %}{{ "%.2f"|format(gain_loss_pct) }}%
+        </div>
+        <p style="color: #999; font-size: 12px; margin-top: 10px;">
+            {% if gain_loss >= 0 %}📈 Profit{% else %}📉 Loss{% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-title">How to Improve Performance</div>
+    
+    <ul style="line-height: 2; margin-left: 20px;">
+        <li>🎯 Diversify your portfolio across different sectors</li>
+        <li>📊 Buy stocks with strong growth potential</li>
+        <li>⏱️ Use market simulations to practice trading</li>
+        <li>📈 Monitor individual stock performance</li>
+        <li>🛡️ Set aside some cash for opportunities</li>
+        <li>📉 Review your trades regularly</li>
+        <li>🔄 Rebalance your portfolio periodically</li>
+    </ul>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-title">Quick Actions</div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+        <a href="{{ url_for('market') }}" class="btn btn-primary">View Market</a>
+        <a href="{{ url_for('portfolio') }}" class="btn btn-primary">View Portfolio</a>
+        <a href="{{ url_for('transactions') }}" class="btn btn-primary">View Trades</a>
+    </div>
+</div>
+{% endblock %}

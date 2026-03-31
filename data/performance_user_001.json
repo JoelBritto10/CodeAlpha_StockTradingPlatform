@@ -1,0 +1,126 @@
+{
+  "user_id": "user_001",
+  "user_name": "Alice Johnson",
+  "history": [
+    {
+      "cash": 97077.08,
+      "stock_value": 2903.9353933677776,
+      "total_value": 99981.01539336778,
+      "total_gain_loss": -18.984606632220675,
+      "total_gain_loss_percent": -0.018984606632220676,
+      "timestamp": "2026-03-31T20:32:02.519532"
+    },
+    {
+      "cash": 97077.08,
+      "stock_value": 2908.770483066808,
+      "total_value": 99985.85048306681,
+      "total_gain_loss": -14.14951693319017,
+      "total_gain_loss_percent": -0.014149516933190172,
+      "timestamp": "2026-03-31T20:32:02.519532"
+    },
+    {
+      "cash": 97077.08,
+      "stock_value": 2950.846890387329,
+      "total_value": 100027.92689038733,
+      "total_gain_loss": 27.926890387330786,
+      "total_gain_loss_percent": 0.027926890387330785,
+      "timestamp": "2026-03-31T20:32:02.519532"
+    },
+    {
+      "cash": 97077.08,
+      "stock_value": 2969.929692709833,
+      "total_value": 100047.00969270983,
+      "total_gain_loss": 47.00969270983478,
+      "total_gain_loss_percent": 0.04700969270983478,
+      "timestamp": "2026-03-31T20:32:02.519532"
+    },
+    {
+      "cash": 97077.08,
+      "stock_value": 2969.8040584083355,
+      "total_value": 100046.88405840834,
+      "total_gain_loss": 46.884058408337296,
+      "total_gain_loss_percent": 0.046884058408337294,
+      "timestamp": "2026-03-31T20:32:02.519532"
+    },
+    {
+      "cash": 96497.75962469567,
+      "stock_value": 3538.667197186136,
+      "total_value": 100036.4268218818,
+      "total_gain_loss": 36.426821881803335,
+      "total_gain_loss_percent": 0.03642682188180334,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 96497.75962469567,
+      "stock_value": 3537.6701622289547,
+      "total_value": 100035.42978692462,
+      "total_gain_loss": 35.42978692462202,
+      "total_gain_loss_percent": 0.03542978692462202,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 96497.75962469567,
+      "stock_value": 3579.3834627759643,
+      "total_value": 100077.14308747163,
+      "total_gain_loss": 77.14308747163159,
+      "total_gain_loss_percent": 0.0771430874716316,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 91582.50314627077,
+      "stock_value": 8505.840014901274,
+      "total_value": 100088.34316117204,
+      "total_gain_loss": 88.34316117204435,
+      "total_gain_loss_percent": 0.08834316117204434,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 91582.50314627077,
+      "stock_value": 8549.035555579132,
+      "total_value": 100131.5387018499,
+      "total_gain_loss": 131.53870184990228,
+      "total_gain_loss_percent": 0.13153870184990227,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 91582.50314627077,
+      "stock_value": 8565.731849869291,
+      "total_value": 100148.23499614006,
+      "total_gain_loss": 148.2349961400614,
+      "total_gain_loss_percent": 0.14823499614006141,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 92324.5363265104,
+      "stock_value": 7903.488550415859,
+      "total_value": 100228.02487692625,
+      "total_gain_loss": 228.02487692625436,
+      "total_gain_loss_percent": 0.22802487692625437,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 92324.5363265104,
+      "stock_value": 7911.132814169134,
+      "total_value": 100235.66914067953,
+      "total_gain_loss": 235.66914067952894,
+      "total_gain_loss_percent": 0.23566914067952893,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 92324.5363265104,
+      "stock_value": 7854.687454074679,
+      "total_value": 100179.22378058507,
+      "total_gain_loss": 179.22378058507456,
+      "total_gain_loss_percent": 0.17922378058507457,
+      "timestamp": "2026-03-31T20:32:02.520773"
+    },
+    {
+      "cash": 92324.5363265104,
+      "stock_value": 7964.441765402909,
+      "total_value": 100288.9780919133,
+      "total_gain_loss": 288.9780919133045,
+      "total_gain_loss_percent": 0.2889780919133045,
+      "timestamp": "2026-03-31T20:32:02.521983"
+    }
+  ]
+}

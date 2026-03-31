@@ -1,0 +1,88 @@
+{
+  "user_id": "user_001",
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "account_info": {
+    "user_id": "user_001",
+    "name": "Alice Johnson",
+    "email": "alice@example.com",
+    "created_at": "2026-03-31T20:32:02.513115",
+    "last_login": "2026-03-31T20:32:02.513115"
+  },
+  "portfolio": {
+    "cash": 93113.09187734322,
+    "initial_cash": 100000,
+    "holdings": {
+      "AAPL": 5,
+      "GOOGL": 5,
+      "JPM": 3,
+      "NVDA": 5
+    },
+    "transaction_count": 7,
+    "transactions": [
+      {
+        "transaction_id": "TXN_000001",
+        "stock_symbol": "AAPL",
+        "type": "BUY",
+        "quantity": 10,
+        "price_per_share": 150.0,
+        "total_value": 1500.0,
+        "timestamp": "2026-03-31T20:32:02.514117"
+      },
+      {
+        "transaction_id": "TXN_000002",
+        "stock_symbol": "GOOGL",
+        "type": "BUY",
+        "quantity": 5,
+        "price_per_share": 140.0,
+        "total_value": 700.0,
+        "timestamp": "2026-03-31T20:32:02.514117"
+      },
+      {
+        "transaction_id": "TXN_000003",
+        "stock_symbol": "TSLA",
+        "type": "BUY",
+        "quantity": 3,
+        "price_per_share": 240.0,
+        "total_value": 720.0,
+        "timestamp": "2026-03-31T20:32:02.515118"
+      },
+      {
+        "transaction_id": "TXN_000004",
+        "stock_symbol": "JPM",
+        "type": "BUY",
+        "quantity": 3,
+        "price_per_share": 192.9138778902198,
+        "total_value": 578.7416336706594,
+        "timestamp": "2026-03-31T20:32:02.519532"
+      },
+      {
+        "transaction_id": "TXN_000005",
+        "stock_symbol": "NVDA",
+        "type": "BUY",
+        "quantity": 5,
+        "price_per_share": 982.0692264585201,
+        "total_value": 4910.3461322926005,
+        "timestamp": "2026-03-31T20:32:02.520773"
+      },
+      {
+        "transaction_id": "TXN_000006",
+        "stock_symbol": "TSLA",
+        "type": "SELL",
+        "quantity": 3,
+        "price_per_share": 247.59198539860668,
+        "total_value": 742.7759561958201,
+        "timestamp": "2026-03-31T20:32:02.520773"
+      },
+      {
+        "transaction_id": "TXN_000007",
+        "stock_symbol": "AAPL",
+        "type": "SELL",
+        "quantity": 5,
+        "price_per_share": 157.8689791457118,
+        "total_value": 789.344895728559,
+        "timestamp": "2026-03-31T20:32:02.522984"
+      }
+    ]
+  }
+}
